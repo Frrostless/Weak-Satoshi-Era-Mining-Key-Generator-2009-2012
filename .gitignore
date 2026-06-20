@@ -1,0 +1,18 @@
+# Binaries
+*.exe
+*.so
+*.o
+*.dll
+
+# Large binary address files
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+
+# Temp files
+*.tmp
+chunk_*.bin
+progress.txt
+found.txt
