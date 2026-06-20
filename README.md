@@ -1,25 +1,19 @@
 # Weak Satoshi Era Mining Key Generator (2009-2012) — ARCHIVED
 
-## ⚠️ Project Status: ARCHIVED — Vulnerability Does Not Exist
+## ⚠️ Project Status: ARCHIVED — No Weak-Entropy Keys Found (So Far)
 
-This project attempted to scan for Bitcoin private keys generated with weak entropy on Windows systems between 2009-2012. After thorough verification, we concluded that **the assumed vulnerability does not exist in practice**.
+This project scans for Bitcoin private keys generated with weak entropy on Windows systems between 2009-2012.
 
 ## Background
 
-The original scanner (by [ethicbrudhack](https://github.com/ethicbrudhack/Weak-Satoshi-Era-Mining-Key-Generator-2009-2012-2009-2012-)) was based on a 2012 Bitcointalk post by Sergio Demian Lerner:
+The scanner (based on [ethicbrudhack](https://github.com/ethicbrudhack/Weak-Satoshi-Era-Mining-Key-Generator-2009-2012-2009-2012-)) is based on a 2012 Bitcointalk post by Sergio Demian Lerner:
 
 > "Possible new vulnerability: poor entropy in Windows generated keypairs"
 > — https://bitcointalk.org/index.php?topic=113496.msg1228101
 
 The theory: Bitcoin Windows client's `RandAddSeedPerfmon()` could fail silently (QueryPerformanceCounter alignment issues, RegQueryValueExA buffer overflow), leaving only `RAND_Screen()` as entropy source.
 
-## Why It Doesn't Work
-
-**Mike Hearn's response in the same thread**:
-
-> "OpenSSL automatically uses Microsoft's secure random data sources, making the util.cpp pool code unnecessary."
-
-OpenSSL has its own entropy collection via Microsoft CryptoAPI. Even if Bitcoin client's additional entropy sources fail, OpenSSL still generates cryptographically secure random numbers. The `RandAddSeedPerfmon()` was redundant.
+**Note**: Mike Hearn's response in the same thread states that OpenSSL has its own entropy sources via Microsoft CryptoAPI, making the Bitcoin client's additional entropy redundant. However, this does not conclusively prove that no weak-entropy keys exist — only that none were found in our partial scan.
 
 ## What We Verified
 
@@ -32,13 +26,7 @@ OpenSSL has its own entropy collection via Microsoft CryptoAPI. Even if Bitcoin 
 | secp256k1 | ✅ Correct |
 | Binary search | ✅ Fixed direction |
 | E2E test | ✅ 1000/1000 test addresses found |
-| Real address scan | ❌ 0 found (2009: 32K, 2010: 54K, 2012: 33K addresses) |
-
-## Scan Results
-
-- **2009**: 32,076 addresses scanned, ~30 billion seeds, **0 found**
-- **2010**: 54,268 addresses scanned, ~51 billion seeds, **0 found**
-- **2012**: 33,394 addresses scanned, ~44 billion seeds, **0 found**
+| Real address scan | ❌ No weak-entropy keys found (partial scan) |
 
 ## Technical Details
 
